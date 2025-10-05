@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { View, StyleSheet, TextInput, ImageBackground } from 'react-native';
 import { Text, Button } from 'react-native-paper';
+import api from '@/axiosConfig';
 
 export default function HomeScreen() {
   const [city, setCity] = useState('');
@@ -8,6 +9,20 @@ export default function HomeScreen() {
     temp: 25,
     condition: 'Sunny',
   });
+
+  const getCities = async () => {
+    try {
+      const { data } = await api.get(`/current.json`, { params: { q: 'London' } });
+      console.log(`data`, data);
+    } catch (error: any) {
+      console.log(`error`, error);
+    } finally {
+    }
+  };
+
+  useEffect(() => {
+    getCities();
+  }, []);
 
   return (
     <ImageBackground source={require('../../assets/images/sunny-bg.jpg')} style={styles.container}>

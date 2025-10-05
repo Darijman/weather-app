@@ -14,3 +14,6 @@ declare module '*.svg' {
   const value: any;
   export default value;
 }
+declare module '@env' {
+  export const WEATHER_API_KEY: string;
+}

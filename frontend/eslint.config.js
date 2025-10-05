@@ -22,7 +22,7 @@ export default [
     extends: ['plugin:@typescript-eslint/recommended', 'plugin:react/recommended', 'plugin:react-native/all', 'prettier'],
     rules: {
       semi: ['warn', 'always'],
-      quotes: ['warn', 'single'],
+      quotes: ['warn', 'single', { allowTemplateLiterals: true }],
     },
   }),
 
